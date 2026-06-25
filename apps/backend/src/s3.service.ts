@@ -13,6 +13,8 @@ export class S3Service {
     const region = process.env.AWS_REGION || 'us-east-1';
     this.bucketName = process.env.AWS_S3_BUCKET_NAME || '';
 
+    this.logger.log(`S3 Check: AWS_ACCESS_KEY_ID=${!!accessKeyId}, AWS_SECRET_ACCESS_KEY=${!!secretAccessKey}, AWS_S3_BUCKET_NAME=${!!this.bucketName}`);
+
     if (accessKeyId && secretAccessKey && this.bucketName) {
       this.s3Client = new S3Client({
         credentials: {
@@ -24,7 +26,7 @@ export class S3Service {
       this.logger.log('AWS S3 Client successfully initialized.');
       console.log('AWS S3 Client successfully initialized.')
     } else {
-      this.logger.warn('AWS S3 credentials or bucket name are missing in env. S3 Service will operate in fallback mock mode.');
+      this.logger.warn(`AWS S3 credentials or bucket name are missing in env. Missing: ${!accessKeyId ? 'AWS_ACCESS_KEY_ID ' : ''}${!secretAccessKey ? 'AWS_SECRET_ACCESS_KEY ' : ''}${!this.bucketName ? 'AWS_S3_BUCKET_NAME' : ''}`);
       console.log('AWS S3 credentials or bucket name are missing in env. S3 Service will operate in fallback mock mode.')
     }
   }
