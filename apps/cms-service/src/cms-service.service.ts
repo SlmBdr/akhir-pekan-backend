@@ -85,7 +85,7 @@ export class CmsServiceService implements OnModuleInit {
 
   // --- Menus ---
   async getMenus() {
-    return this.menuModel.find().sort({ order: 1 }).exec();
+    return this.menuModel.find().sort({ order: 1 }).lean().exec();
   }
 
   async createMenu(payload: any) {
@@ -105,11 +105,11 @@ export class CmsServiceService implements OnModuleInit {
 
   // --- Pages ---
   async getPages() {
-    return this.pageModel.find().exec();
+    return this.pageModel.find().lean().exec();
   }
 
   async getPageBySlug(payload: { slug: string }) {
-    return this.pageModel.findOne({ slug: payload.slug }).exec();
+    return this.pageModel.findOne({ slug: payload.slug }).lean().exec();
   }
 
   async savePage(payload: any) {
@@ -136,11 +136,11 @@ export class CmsServiceService implements OnModuleInit {
     if (payload.category) query.category = payload.category;
     if (payload.slug) query.slug = payload.slug;
 
-    return this.articleModel.find(query).sort({ publishedAt: -1 }).exec();
+    return this.articleModel.find(query).sort({ publishedAt: -1 }).lean().exec();
   }
 
   async getArticleBySlug(payload: { slug: string }) {
-    return this.articleModel.findOne({ slug: payload.slug }).exec();
+    return this.articleModel.findOne({ slug: payload.slug }).lean().exec();
   }
 
   async saveArticle(payload: any) {
@@ -200,7 +200,7 @@ export class CmsServiceService implements OnModuleInit {
   }
 
   async getFooter() {
-    const footer = await this.footerModel.findOne().exec();
+    const footer = await this.footerModel.findOne().lean().exec();
     if (!footer) {
       return {
         bigText: 'TEATER AKHIR PEKAN',
