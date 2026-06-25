@@ -6,7 +6,7 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "build": "nest build",
+    "build": "nest build backend && nest build auth-service && nest build cms-service",
     "format": "prettier --write \"apps/**/*.ts\" \"libs/**/*.ts\"",
     "start": "nest start",
     "start:dev": "nest start --watch",
@@ -15,7 +15,7 @@
     "start:all:dev": "concurrently \"npm run start:dev\" \"npm run start:auth:dev\" \"npm run start:cms:dev\"",
     "start:gateway:dev": "nest start backend --watch",
     "start:debug": "nest start --debug --watch",
-    "start:prod": "node dist/apps/backend/main",
+    "start:prod": "concurrently \"node dist/apps/backend/main\" \"node dist/apps/auth-service/main\" \"node dist/apps/cms-service/main\"",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
     "test": "jest",
     "test:watch": "jest --watch",
