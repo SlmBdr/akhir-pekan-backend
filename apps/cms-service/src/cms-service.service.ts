@@ -200,17 +200,7 @@ export class CmsServiceService implements OnModuleInit {
   }
 
   async getFooter() {
-    const footer = await this.footerModel.findOne().lean().exec();
-    if (!footer) {
-      return {
-        bigText: 'TEATER AKHIR PEKAN',
-        tagline: 'Di mana Sinema Bertemu Panggung Teater',
-        subtagline: 'Menciptakan ruang apresiasi seni pertunjukan yang segar, dinamis, dan sinematik bagi penikmat seni modern.',
-        copyrightText: '© 2026 Teater Akhir Pekan. All Rights Reserved.',
-        creditText: 'Designed & Developed by Teater Akhir Pekan Collective',
-      };
-    }
-    return footer;
+    return this.footerModel.findOne().lean().exec();
   }
 
   async saveFooter(payload: any) {

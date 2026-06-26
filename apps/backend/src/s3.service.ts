@@ -53,9 +53,7 @@ export class S3Service {
         throw new Error(`Failed to upload file to S3: ${err.message}`);
       }
     } else {
-      this.logger.warn(`Mock upload success for file: ${file.originalname}. Returning mock URL.`);
-      // Return a standard premium mock image url
-      return `https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1920&q=80`;
+      throw new Error('AWS S3 credentials or bucket name are missing in environment variables. Cannot upload file.');
     }
   }
 }
