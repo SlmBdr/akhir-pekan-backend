@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Put, Delete, Body, Param, Query, UseGuards, Inject, Res, Req, HttpStatus, UseInterceptors, UploadedFile } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Body, Param, Query, UseGuards, Inject, Res, Req, HttpStatus, UseInterceptors, UploadedFile, NotFoundException } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Request, Response } from 'express';
@@ -74,7 +74,13 @@ export class AppController {
   // --- PAGE ROUTES ---
   @Get('pages/public/:slug')
   async getPageBySlug(@Param('slug') slug: string) {
-    return this.cmsClient.send({ cmd: 'get-page-by-slug' }, { slug });
+    const page = await firstValueFrom(
+      this.cmsClient.send({ cmd: 'get-page-by-slug' }, { slug })
+    );
+    if (!page) {
+      throw new NotFoundException(`Page with slug ${slug} not found`);
+    }
+    return page;
   }
 
   @UseGuards(AdminGuard)
@@ -103,7 +109,13 @@ export class AppController {
 
   @Get('articles/:slug')
   async getArticleBySlug(@Param('slug') slug: string) {
-    return this.cmsClient.send({ cmd: 'get-article-by-slug' }, { slug });
+    const article = await firstValueFrom(
+      this.cmsClient.send({ cmd: 'get-article-by-slug' }, { slug })
+    );
+    if (!article) {
+      throw new NotFoundException(`Article with slug ${slug} not found`);
+    }
+    return article;
   }
 
   @UseGuards(AdminGuard)
